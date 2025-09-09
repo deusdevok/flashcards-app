@@ -1,122 +1,573 @@
-.flashcard {
-    width: 300px;
-    height: 200px;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    background: #fff;
-    padding: 20px;
-    overflow-y: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    margin: 16px auto;
-    position: relative;
-    cursor: pointer;
-    transition: box-shadow 0.2s;
-  }
-  .flashcard:focus, .flashcard:hover {
-    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-  }
-  .flashcard-content {
-    width: 100%;
-    height: 100%;
-    overflow-y: auto;
-    text-align: center;
-    word-break: break-word;
-  }
+/* Modern Flashcard Styles with Beautiful Design */
+
+/* CSS Variables for consistent theming */
+:root {
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --warning-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  --danger-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  --dark-gradient: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
   
-  .new-flashcard-form {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 24px;
-    justify-content: center;
-  }
-  .new-flashcard-form input {
-    padding: 8px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-    width: 120px;
-  }
-  .new-flashcard-form button {
-    padding: 8px 16px;
-    border-radius: 6px;
-    border: none;
-    background: #1976d2;
-    color: #fff;
-    cursor: pointer;
-    font-weight: bold;
-  }
-  .new-flashcard-form button:hover {
-    background: #1565c0;
+  --text-primary: #2d3748;
+  --text-secondary: #4a5568;
+  --text-light: #718096;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f7fafc;
+  --bg-tertiary: #edf2f7;
+  
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  
+  --border-radius: 16px;
+  --border-radius-sm: 8px;
+  --border-radius-lg: 24px;
+  
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Flashcard Styles */
+.flashcard {
+  width: 320px;
+  height: 220px;
+  border-radius: var(--border-radius);
+  background: var(--bg-primary);
+  padding: 24px;
+  margin: 20px auto;
+  position: relative;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+
+.flashcard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--primary-gradient);
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.flashcard:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-xl);
+}
+
+.flashcard:focus {
+  outline: none;
+  box-shadow: var(--shadow-xl), 0 0 0 3px rgba(102, 126, 234, 0.3);
+}
+
+.flashcard-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  word-break: break-word;
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--text-primary);
+  overflow-y: auto;
+}
+
+/* Enhanced Form Styles */
+.new-flashcard-form {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 40px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  background: var(--bg-secondary);
+  padding: 24px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.new-flashcard-form input {
+  padding: 18px 24px;
+  border-radius: var(--border-radius-sm);
+  border: 2px solid var(--bg-tertiary);
+  background: var(--bg-primary);
+  width: 280px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+  min-height: 24px;
+  line-height: 1.5;
+}
+
+.new-flashcard-form input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: var(--shadow-lg), 0 0 0 4px rgba(102, 126, 234, 0.15);
+  transform: translateY(-3px);
+  background: #fafbff;
+}
+
+.new-flashcard-form input::placeholder {
+  color: var(--text-light);
+  font-weight: 400;
+  font-size: 1.05rem;
+}
+
+.new-flashcard-form button {
+  padding: 18px 32px;
+  border-radius: var(--border-radius-sm);
+  border: none;
+  background: var(--primary-gradient);
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: var(--transition);
+  box-shadow: var(--shadow-md);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-height: 60px;
+  align-self: stretch;
+}
+
+.new-flashcard-form button:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.new-flashcard-form button:active {
+  transform: translateY(-1px);
+}
+
+/* Flashcard List */
+.flashcard-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+  justify-items: center;
+  padding: 0 20px;
+}
+
+.flashcard-manage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* Button Styles */
+.manage-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.manage-buttons button, .study-buttons button {
+  padding: 10px 20px;
+  border-radius: var(--border-radius-sm);
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: var(--transition);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+}
+
+.manage-buttons button::before, .study-buttons button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.manage-buttons button:hover::before, .study-buttons button:hover::before {
+  left: 100%;
+}
+
+/* Edit Button */
+.manage-buttons button:first-child {
+  background: var(--warning-gradient);
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.manage-buttons button:first-child:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Delete Button */
+.manage-buttons button:last-child {
+  background: var(--danger-gradient);
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.manage-buttons button:last-child:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Enhanced Edit Form */
+.edit-form {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  background: var(--bg-secondary);
+  padding: 24px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+  margin: 20px 0;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.edit-form input {
+  padding: 16px 20px;
+  border-radius: var(--border-radius-sm);
+  border: 2px solid var(--bg-tertiary);
+  background: var(--bg-primary);
+  width: 220px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: var(--transition);
+  min-height: 20px;
+  line-height: 1.5;
+}
+
+.edit-form input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: var(--shadow-lg), 0 0 0 4px rgba(102, 126, 234, 0.15);
+  transform: translateY(-2px);
+  background: #fafbff;
+}
+
+.edit-form input::placeholder {
+  color: var(--text-light);
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+.edit-form button {
+  padding: 16px 24px;
+  border-radius: var(--border-radius-sm);
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: var(--transition);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-height: 56px;
+}
+
+.edit-form button:first-of-type {
+  background: var(--success-gradient);
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.edit-form button:last-of-type {
+  background: var(--dark-gradient);
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.edit-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Container Styles */
+.study-container, .manage-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* Study Buttons */
+.study-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.study-buttons button {
+  padding: 14px 28px;
+  border-radius: var(--border-radius-sm);
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: var(--transition);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: var(--shadow-md);
+}
+
+.study-buttons button:nth-child(1) {
+  background: var(--dark-gradient);
+  color: white;
+}
+
+.study-buttons button:nth-child(2) {
+  background: var(--primary-gradient);
+  color: white;
+}
+
+.study-buttons button:nth-child(3) {
+  background: var(--success-gradient);
+  color: white;
+}
+
+.study-buttons button:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Navbar Styles */
+.navbar {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px 0;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow-lg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 12px 24px;
+  border-radius: var(--border-radius-sm);
+  transition: var(--transition);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+}
+
+.navbar a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  transition: left 0.3s;
+}
+
+.navbar a:hover::before {
+  left: 0;
+}
+
+.navbar a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .flashcard {
+    width: 280px;
+    height: 200px;
+    margin: 16px auto;
   }
   
   .flashcard-list {
-    display: flex;
-    flex-wrap: wrap;
+    grid-template-columns: 1fr;
     gap: 24px;
-    justify-content: center;
   }
   
-  .flashcard-manage {
-    display: flex;
+  .new-flashcard-form {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+  
+  .new-flashcard-form input {
+    width: 100%;
+    max-width: 350px;
+    padding: 16px 20px;
+    font-size: 1.05rem;
+  }
+  
+  .new-flashcard-form button {
+    width: 100%;
+    max-width: 350px;
+    padding: 16px 24px;
+    font-size: 1.05rem;
+  }
+  
+  .study-buttons {
     flex-direction: column;
     align-items: center;
   }
   
-  .manage-buttons {
-    display: flex;
-    gap: 8px;
-    margin-top: 8px;
-  }
-  
-  .manage-buttons button, .study-buttons button {
-    padding: 6px 14px;
-    border-radius: 6px;
-    border: none;
-    background: #1976d2;
-    color: #fff;
-    cursor: pointer;
-    font-weight: bold;
-    margin: 0 2px;
-  }
-  .manage-buttons button:hover, .study-buttons button:hover {
-    background: #1565c0;
-  }
-  
-  .edit-form {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-  
-  .study-container, .manage-container {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 32px 0;
-  }
-  
-  .study-buttons {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    margin-top: 16px;
+  .study-buttons button {
+    width: 200px;
   }
   
   .navbar {
-    display: flex;
-    gap: 24px;
-    justify-content: center;
-    background: #f5f5f5;
+    gap: 16px;
     padding: 16px 0;
+  }
+  
+  .navbar a {
+    font-size: 1rem;
+    padding: 10px 16px;
+  }
+  
+  .edit-form {
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+  }
+  
+  .edit-form input {
+    width: 100%;
+    max-width: 300px;
+    padding: 14px 18px;
+  }
+  
+  .edit-form button {
+    width: 100%;
+    max-width: 300px;
+    padding: 14px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .flashcard {
+    width: 260px;
+    height: 180px;
+    padding: 20px;
+  }
+  
+  .flashcard-content {
+    font-size: 1rem;
+  }
+  
+  .study-container, .manage-container {
+    padding: 20px 10px;
+  }
+  
+  .new-flashcard-form {
+    padding: 16px;
     margin-bottom: 24px;
   }
-  .navbar a {
-    text-decoration: none;
-    color: #1976d2;
-    font-weight: bold;
-    font-size: 1.1rem;
+  
+  .new-flashcard-form input {
+    padding: 14px 16px;
+    font-size: 1rem;
   }
-  .navbar a:hover {
-    text-decoration: underline;
+  
+  .new-flashcard-form button {
+    padding: 14px 20px;
+    font-size: 1rem;
   }
+  
+  .edit-form {
+    padding: 16px;
+  }
+  
+  .edit-form input {
+    padding: 12px 16px;
+    font-size: 0.95rem;
+  }
+  
+  .edit-form button {
+    padding: 12px 18px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Animation for page transitions */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.flashcard {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.flashcard:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.flashcard:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.flashcard:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+/* Loading state for buttons */
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+button:disabled:hover {
+  transform: none !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+/* Enhanced input focus animations */
+@keyframes inputFocus {
+  0% {
+    box-shadow: var(--shadow-sm);
+  }
+  100% {
+    box-shadow: var(--shadow-lg), 0 0 0 4px rgba(102, 126, 234, 0.15);
+  }
+}
+
+.new-flashcard-form input:focus,
+.edit-form input:focus {
+  animation: inputFocus 0.3s ease-out;
+}
